@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>קייטנת כיף - MLK Day</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%234a3570%27/%3E%3Cpath d=%27M32 52 C14 40 8 31 8 22 C8 14.5 13.5 9 20.5 9 C25.5 9 29.5 12 32 16 C34.5 12 38.5 9 43.5 9 C50.5 9 56 14.5 56 22 C56 31 50 40 32 52Z%27 fill=%27%23fff%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Varela+Round&family=Rubik:wght@400;500;600;700;900&display=swap" rel="stylesheet">
@@ -247,6 +248,17 @@ select option { background: var(--box); color: var(--text); }
 .sub-f.vis { display: block; animation: slideDown 0.3s ease-out; }
 
 /* ── Photo publication ── */
+.album-note {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 11px;
+  padding: 13px 15px;
+  font-weight: 600; font-size: 0.95rem; line-height: 1.6;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+.ex-label { font-size: 0.85rem; font-weight: 600; color: var(--text); opacity: 0.85; margin: 12px 0 8px; }
+.ex-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: start; }
+.ex-imgs img { width: 100%; border-radius: 8px; display: block; }
 .pub-title {
   font-family: 'Varela Round', sans-serif;
   font-size: 1.15rem; font-weight: 400;
@@ -500,39 +512,28 @@ select option { background: var(--box); color: var(--text); }
 
       <!-- Photo Consent -->
       <div class="card">
-        <div class="sec">📸 אישור צילום</div>
-        <div class="disc-opt" id="photo-toggle" onclick="togglePhoto(event, this)">
-          <input type="checkbox" name="photo_consent" value="yes" id="photo_cb">
-          <div style="flex:1">
-            <div class="opt-title">אני מאשר/ת לארבל ואילה לצלם את הבת שלי במהלך פעילויות הקייטנה ולהוסיף את התמונות לאלבום משותף שיהיה זמין להורים מהקייטנה.</div>
-          </div>
-        </div>
+        <div class="sec">📸 אישור צילום ופרסום</div>
+        <div class="album-note">במהלך הקייטנה נצלם את הבנות ונוסיף בסוף כל יום לאלבום משותף להורים 🤍</div>
 
-        <div class="sub-f" id="photo-opts">
-          <h3 class="pub-title">אישור לפרסום התמונות</h3>
-          <p class="pub-text">התמונות יוכלו להופיע בפוסטרים של הקייטנה, שיוכלו להישלח בקבוצת Facebook או WhatsApp של הקהילה.</p>
-          <p class="pub-lead">אני מאשר/ת שהתמונות של הבת שלי יוכלו:</p>
-          <div style="display:flex;flex-direction:column;gap:10px;">
-            <div class="disc-opt pub-box" id="promo-box" style="cursor:default;" onclick="event.stopPropagation()">
-              <div style="flex:1">
-                <div class="opt-title">לשמש לפרסום הקייטנה</div>
-                <div class="pub-choices">
-                  <label class="pub-choice">
-                    <input type="radio" name="photo_usage" value="no_face">
-                    <span>תמונות ללא הפנים שלה</span>
-                  </label>
-                  <label class="pub-choice">
-                    <input type="radio" name="photo_usage" value="with_face">
-                    <span>תמונות עם הפנים שלה</span>
-                  </label>
-                </div>
+        <p class="pub-text">במקרה שבעתיד נרצה להשתמש בתמונות של הבת שלכם לצורך פרסום קייטנת כיף, נשמח שתבחרו את אפשרות אישור השימוש בתמונות המועדפת עליכם.</p>
+        <p class="pub-text">התמונות יוכלו להופיע בפוסטרים של הקייטנה, שיוכלו להישלח בקבוצות הוואטסאפ / הפייסבוק של הקהילה.</p>
+
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <label class="disc-opt pub-box">
+            <input type="radio" name="photo_usage" value="with_face">
+            <div style="flex:1" class="opt-title">אישור פרסום</div>
+          </label>
+          <label class="disc-opt pub-box">
+            <input type="radio" name="photo_usage" value="no_face">
+            <div style="flex:1">
+              <div class="opt-title">אישור ללא פנים בלבד</div>
+              <div class="ex-label">דוגמאות:</div>
+              <div class="ex-imgs">
+                <img src="img/ex1.jpg" alt="דוגמה: פנים מכוסות בלב">
+                <img src="img/ex2.jpg" alt="דוגמה: צילום מלמעלה בלי פנים">
               </div>
             </div>
-            <label class="disc-opt pub-box" onclick="event.stopPropagation()">
-              <input type="radio" name="photo_usage" value="album_only">
-              <div style="flex:1" class="opt-title">אלבום להורים בלבד</div>
-            </label>
-          </div>
+          </label>
         </div>
       </div>
 
@@ -610,32 +611,10 @@ function updatePrice() {
   }
 }
 
-function togglePhoto(e, card) {
-  if (e.target.closest('.sub-f')) return;
-  if (e.target.tagName !== 'INPUT') {
-    e.preventDefault();
-    const cb = card.querySelector('#photo_cb');
-    cb.checked = !cb.checked;
-  }
-  const cb = document.getElementById('photo_cb');
-  card.classList.toggle('on', cb.checked);
-  document.getElementById('photo-opts').classList.toggle('vis', cb.checked);
-  if (!cb.checked) document.querySelectorAll('[name=photo_usage]').forEach(r => r.checked = false);
-}
-
-document.getElementById('photo_cb').addEventListener('change', (e) => {
-  document.getElementById('photo-opts').classList.toggle('vis', e.target.checked);
-  document.getElementById('photo-toggle').classList.toggle('on', e.target.checked);
-  if (!e.target.checked) document.querySelectorAll('[name=photo_usage]').forEach(r => r.checked = false);
-});
-
 document.querySelectorAll('[name=photo_usage]').forEach(r => {
   r.addEventListener('change', () => {
     document.querySelectorAll('.pub-box').forEach(box => {
       box.classList.toggle('on', !!box.querySelector('[name=photo_usage]:checked'));
-    });
-    document.querySelectorAll('.pub-choice').forEach(c => {
-      c.classList.toggle('on', c.querySelector('input').checked);
     });
   });
 });
@@ -689,11 +668,9 @@ function buildEmailData(form) {
   }
 
   const usage = (form.querySelector('[name=photo_usage]:checked') || {}).value;
-  const photos = !form.querySelector('#photo_cb').checked ? 'לא אישרו צילום'
-    : usage === 'with_face' ? 'פרסום עם פנים'
-    : usage === 'no_face'   ? 'פרסום בלי פנים'
-    : usage === 'album_only' ? 'אלבום בלבד'
-    : 'אלבום בלבד (לא נבחרה אפשרות פרסום)';
+  const photos = usage === 'with_face' ? 'אישור פרסום'
+    : usage === 'no_face' ? 'אישור ללא פנים בלבד'
+    : 'לא נבחר';
   d.append('תמונות', photos);
 
   d.append('שאלות / עוד משהו', v('notes') || '—');
