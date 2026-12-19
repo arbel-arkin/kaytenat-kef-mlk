@@ -677,16 +677,13 @@ document.getElementById('p2check').addEventListener('change', (e) => {
 function showMissing(missing, noPhoto, first) {
   const list = document.getElementById('mm-list');
   list.innerHTML = '';
-  if (missing.length) {
-    const li = document.createElement('li');
-    li.textContent = 'אנא מלאו: ' + missing.join(', ');
-    list.appendChild(li);
-  }
-  if (noPhoto) {
-    const li = document.createElement('li');
-    li.textContent = 'אנא בחרו אחת מאפשרויות התמונות';
-    list.appendChild(li);
-  }
+  // Photo alone: "אנא בחרו אישור לצילום". With other fields: one line ending "ואישור לצילום".
+  const items = noPhoto && missing.length ? missing.concat('אישור לצילום') : missing;
+  const li = document.createElement('li');
+  li.textContent = !items.length ? 'אנא בחרו אישור לצילום'
+    : 'אנא מלאו: ' + (items.length === 1 ? items[0]
+        : items.slice(0, -1).join(', ') + ' ו' + items[items.length - 1]);
+  list.appendChild(li);
   const m = document.getElementById('missing-modal');
   m.classList.add('show');
   const btn = document.getElementById('mm-ok');
