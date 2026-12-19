@@ -258,8 +258,10 @@ select option { background: var(--box); color: var(--text); }
   margin-bottom: 16px;
 }
 .ex-label { font-size: 0.85rem; font-weight: 600; color: var(--text); opacity: 0.85; margin: 12px 0 8px; }
-.ex-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: start; }
-.ex-imgs img { width: 100%; border-radius: 8px; display: block; }
+.ex-wrap { display: none; }
+.pub-box.on .ex-wrap { display: block; animation: fadeIn 0.3s ease; }
+.ex-imgs { display: flex; gap: 8px; align-items: flex-start; flex-wrap: wrap; }
+.ex-imgs img { height: 110px; width: auto; border-radius: 8px; display: block; }
 .pub-title {
   font-family: 'Varela Round', sans-serif;
   font-size: 1.15rem; font-weight: 400;
@@ -528,10 +530,12 @@ select option { background: var(--box); color: var(--text); }
             <input type="radio" name="photo_usage" value="no_face">
             <div style="flex:1">
               <div class="opt-title">אישור ללא פנים בלבד</div>
-              <div class="ex-label">דוגמאות:</div>
-              <div class="ex-imgs">
-                <img src="img/ex1.jpg" alt="דוגמה: פנים מכוסות בלב">
-                <img src="img/ex2.jpg" alt="דוגמה: צילום מלמעלה בלי פנים">
+              <div class="ex-wrap">
+                <div class="ex-label">דוגמאות:</div>
+                <div class="ex-imgs">
+                  <img src="img/ex1.jpg" alt="דוגמה: פנים מכוסות בלב">
+                  <img src="img/ex2.jpg" alt="דוגמה: צילום מלמעלה בלי פנים">
+                </div>
               </div>
             </div>
           </label>
