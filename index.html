@@ -350,6 +350,23 @@ select option { background: var(--box); color: var(--text); }
 }
 .foot bdi { direction: ltr; unicode-bidi: embed; }
 
+/* ── Missing-fields pop-up ── */
+#missing-modal {
+  display: none; position: fixed; inset: 0; z-index: 50;
+  background: rgba(20, 10, 40, 0.7);
+  align-items: center; justify-content: center; padding: 16px;
+}
+#missing-modal.show { display: flex; animation: fadeIn 0.2s ease; }
+.mm-box {
+  background: var(--box); border-radius: var(--radius);
+  border: 1.5px solid rgba(240, 230, 250, 0.45);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5); padding: 24px 22px 18px;
+  width: 100%; max-width: 360px; text-align: center;
+}
+.mm-box h3 { font-family: 'Varela Round', sans-serif; font-weight: 400; font-size: 1.35rem; margin-bottom: 12px; color: var(--text); }
+.mm-box ul { list-style: none; margin-bottom: 18px; }
+.mm-box li { font-size: 0.96rem; line-height: 1.6; color: var(--text); margin-bottom: 6px; }
+
 /* ── Success ── */
 #ok {
   display: none; text-align: center;
@@ -565,6 +582,14 @@ select option { background: var(--box); color: var(--text); }
 
     <p class="foot">לפרטים נוספים: <bdi>(341) 226-9724</bdi></p>
 
+    <div id="missing-modal" role="dialog" aria-modal="true" aria-labelledby="mm-title">
+      <div class="mm-box">
+        <h3 id="mm-title">רגע אחד 🤍</h3>
+        <ul id="mm-list"></ul>
+        <button type="button" class="btn" id="mm-ok">הבנתי</button>
+      </div>
+    </div>
+
     <div id="ok">
       <div class="icon">🌈</div>
       <h2>ההרשמה נשלחה בהצלחה<bdi>!</bdi></h2>
@@ -648,6 +673,33 @@ document.getElementById('p2check').addEventListener('change', (e) => {
   }
 });
 
+// Friendly pop-up listing what still needs filling in.
+function showMissing(missing, noPhoto, first) {
+  const list = document.getElementById('mm-list');
+  list.innerHTML = '';
+  if (missing.length) {
+    const li = document.createElement('li');
+    li.textContent = 'אנא מלאו: ' + missing.join(', ');
+    list.appendChild(li);
+  }
+  if (noPhoto) {
+    const li = document.createElement('li');
+    li.textContent = 'אנא בחרו אחת מאפשרויות התמונות';
+    list.appendChild(li);
+  }
+  const m = document.getElementById('missing-modal');
+  m.classList.add('show');
+  const btn = document.getElementById('mm-ok');
+  btn.focus();
+  btn.onclick = () => {
+    m.classList.remove('show');
+    if (first) {
+      first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (first.focus && first.tagName !== 'LABEL') setTimeout(() => first.focus({ preventScroll: true }), 350);
+    }
+  };
+}
+
 // Builds the submission in the order and wording the email should show.
 function buildEmailData(form) {
   const v = n => { const f = form.querySelector('[name="' + n + '"]'); return f ? f.value.trim() : ''; };
@@ -687,21 +739,30 @@ function buildEmailData(form) {
 
 document.getElementById('form').addEventListener('submit', function(e) {
   e.preventDefault();
-  let ok = true;
-  this.querySelectorAll('[required]').forEach(f => {
-    f.style.borderColor = '';
-    if (!f.value.trim()) { f.style.borderColor = 'var(--text)'; ok = false; }
+  // Required: girl's name and grade, one parent's name and phone, a photo option
+  // (and the sister's name if signing up with a sister).
+  const checks = [
+    ['c1_name', 'שם הילדה'],
+    ['c1_grade', 'הכיתה של הילדה'],
+    ['parent_name', 'שם ההורה'],
+    ['phone', 'טלפון של ההורה'],
+  ];
+  if (this.querySelector('[name=disc_two]').checked) checks.push(['c2_name', 'שם האחות']);
+  const missing = []; let first = null;
+  this.querySelectorAll('input, select').forEach(f => { f.style.borderColor = ''; });
+  checks.forEach(([n, label]) => {
+    const f = this.querySelector('[name="' + n + '"]');
+    if (!f.value.trim()) { f.style.borderColor = '#ffd6e7'; missing.push(label); first = first || f; }
   });
-  if (document.querySelector('input[name=disc_two]').checked) {
-    const c2 = this.querySelector('[name=c2_name]');
-    if (!c2.value.trim()) { c2.style.borderColor = 'var(--text)'; ok = false; }
-  }
-  if (!this.querySelector('[name=photo_usage]:checked')) {
+  const noPhoto = !this.querySelector('[name=photo_usage]:checked');
+  if (noPhoto) {
     document.querySelectorAll('.pub-box').forEach(b => b.classList.add('err'));
-    if (ok) document.querySelector('.pub-box').closest('.card').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    ok = false;
+    first = first || document.querySelector('.pub-box');
   }
-  if (!ok) return;
+  if (missing.length || noPhoto) {
+    showMissing(missing, noPhoto, first);
+    return;
+  }
 
   fetch(this.action, {
     method: 'POST',
