@@ -440,12 +440,11 @@ select option { background: var(--box); color: var(--text); }
         <div class="field" style="margin-top:10px;">
           <label class="lbl">באיזו כיתה היא? <span class="req">*</span></label>
           <select name="c1_grade" required>
-            <option value="">בחרי...</option>
+            <option value="">בחרו...</option>
             <option>TK</option>
             <option>K</option>
             <option>א</option>
             <option>ב</option>
-            <option>ג</option>
           </select>
         </div>
         <div class="field" style="margin-top:16px;">
@@ -470,7 +469,7 @@ select option { background: var(--box); color: var(--text); }
 
         <label class="parent2-toggle" onclick="toggleParent2(event)">
           <input type="checkbox" id="p2check">
-          <span>הוסף הורה נוסף</span>
+          <span>הוספת הורה נוסף</span>
         </label>
 
         <div class="parent2-fields" id="p2fields">
@@ -504,12 +503,11 @@ select option { background: var(--box); color: var(--text); }
                   <div class="field">
                     <label class="lbl">כיתה</label>
                     <select name="c2_grade">
-                      <option value="">בחרי...</option>
+                      <option value="">בחרו...</option>
                       <option>TK</option>
                       <option>K</option>
                       <option>א</option>
                       <option>ב</option>
-                      <option>ג</option>
                     </select>
                   </div>
                   <div class="field">
@@ -677,16 +675,13 @@ document.getElementById('p2check').addEventListener('change', (e) => {
 function showMissing(missing, noPhoto, first) {
   const list = document.getElementById('mm-list');
   list.innerHTML = '';
-  if (missing.length) {
-    const li = document.createElement('li');
-    li.textContent = 'אנא מלאו: ' + missing.join(', ');
-    list.appendChild(li);
-  }
-  if (noPhoto) {
-    const li = document.createElement('li');
-    li.textContent = 'אנא בחרו אחת מאפשרויות התמונות';
-    list.appendChild(li);
-  }
+  // Photo alone: "אנא בחרו אישור לצילום". With other fields: one line ending "ואישור לצילום".
+  const items = noPhoto && missing.length ? missing.concat('אישור לצילום') : missing;
+  const li = document.createElement('li');
+  li.textContent = !items.length ? 'אנא בחרו אישור לצילום'
+    : 'אנא מלאו: ' + (items.length === 1 ? items[0]
+        : items.slice(0, -1).join(', ') + ' ו' + items[items.length - 1]);
+  list.appendChild(li);
   const m = document.getElementById('missing-modal');
   m.classList.add('show');
   const btn = document.getElementById('mm-ok');
