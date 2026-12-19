@@ -258,8 +258,6 @@ select option { background: var(--box); color: var(--text); }
   margin-bottom: 16px;
 }
 .ex-label { font-size: 0.85rem; font-weight: 600; color: var(--text); opacity: 0.85; margin: 12px 0 8px; }
-.photo-err { display: none; margin-top: 10px; font-size: 0.88rem; font-weight: 700; color: #ffd6e7; }
-.photo-err.vis { display: block; }
 .pub-box.err { border-color: #ffd6e7; }
 .ex-wrap { display: none; }
 .pub-box.on .ex-wrap { display: block; animation: fadeIn 0.3s ease; }
@@ -522,7 +520,7 @@ select option { background: var(--box); color: var(--text); }
         <div class="album-note">במהלך הקייטנה נצלם את הבנות ונוסיף בסוף כל יום לאלבום משותף להורים 🤍</div>
 
         <p class="pub-text">אם נרצה להשתמש בתמונות שהבת שלכם מופיעה בהן לצורך פרסום הקייטנה, נשמח לדעת מה אתם מעדיפים (:</p>
-        <p class="pub-text">התמונות יוכלו להופיע בפוסטרים של הקייטנה שיישלחו בקבוצות פייסבוק / וואטסאפ של הקהילה.</p>
+        <p class="pub-text">התמונות יוכלו להופיע בפוסטרים של הקייטנה שיוכלו להישלח בקבוצות פייסבוק / וואטסאפ של הקהילה.</p>
 
         <div style="display:flex;flex-direction:column;gap:10px;">
           <label class="disc-opt pub-box">
@@ -543,7 +541,6 @@ select option { background: var(--box); color: var(--text); }
             </div>
           </label>
         </div>
-        <p class="photo-err" id="photo-err">יש לבחור אחת מהאפשרויות</p>
       </div>
 
       <!-- Notes -->
@@ -556,7 +553,7 @@ select option { background: var(--box); color: var(--text); }
       <div class="payment-blurb">
         <h3>תשלום</h3>
         <p>
-          <strong>ארבל</strong> תיצור קשר איתכם 3–5 שבועות לפני הקייטנה עם פרטי התשלום.
+          <strong>ארבל</strong> תיצור איתכם קשר בהמשך עם פרטי התשלום.
         </p>
       </div>
 
@@ -572,7 +569,7 @@ select option { background: var(--box); color: var(--text); }
       <div class="icon">🌈</div>
       <h2>ההרשמה נשלחה בהצלחה<bdi>!</bdi></h2>
       <p>
-        <strong>ארבל</strong> תיצור איתכם קשר 3–5 שבועות לפני הקייטנה עם פרטי התשלום.
+        <strong>ארבל</strong> תיצור איתכם קשר בהמשך עם פרטי התשלום.
       </p>
     </div>
 
@@ -626,7 +623,6 @@ document.querySelectorAll('[name=photo_usage]').forEach(r => {
       box.classList.toggle('on', !!box.querySelector('[name=photo_usage]:checked'));
       box.classList.remove('err');
     });
-    document.getElementById('photo-err').classList.remove('vis');
   });
 });
 
@@ -700,11 +696,9 @@ document.getElementById('form').addEventListener('submit', function(e) {
     const c2 = this.querySelector('[name=c2_name]');
     if (!c2.value.trim()) { c2.style.borderColor = 'var(--text)'; ok = false; }
   }
-  const photoErr = document.getElementById('photo-err');
   if (!this.querySelector('[name=photo_usage]:checked')) {
-    photoErr.classList.add('vis');
     document.querySelectorAll('.pub-box').forEach(b => b.classList.add('err'));
-    if (ok) photoErr.closest('.card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (ok) document.querySelector('.pub-box').closest('.card').scrollIntoView({ behavior: 'smooth', block: 'center' });
     ok = false;
   }
   if (!ok) return;
